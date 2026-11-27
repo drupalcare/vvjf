@@ -1,11 +1,6 @@
 # Changelog
 
-## [2.0.0] (UNRELEASED)
-
-**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
-foundation, ships `<vvjf-flipbox>` custom element extending `VvjElementBase`,
-AbortController-tracked listeners, throttled resize, while preserving every CSS
-rule, library name, option key, plugin ID, theme hook, JS behavior key from 1.x.
+## [Unreleased]
 
 ### Fixed
 
@@ -27,15 +22,35 @@ rule, library name, option key, plugin ID, theme hook, JS behavior key from 1.x.
 - Accessibility: on a card with a Turn button the faces are no longer a second, focusable flip control, a flip never leaves focus inside the hidden face (focus moves to the Turn button, or to the showing face on a view without a Pattern), and Escape turns a turned card back.
 - Hover rules that must beat a rest rule are flattened with `:where()` so no new Pattern selector exceeds 0,2,0; the look is unchanged (check-vvj-cascade: winners changed 0).
 - Pattern Board: the split-flap seam is drawn per tile behind the letters instead of across the row, letters have line-height 1 and the tiles more padding, and wrapped title lines start at the same left edge.
-- Update 10002 converts v1 views to the v2 option shape (value types:
-  strings and integers stored where v2 declares integer, boolean and float).
 
 ### Added
 
 - Patterns: the bridge reads the shared `--vvj-theme-*` roles instead of spelling theme names.
 - Pattern theme bridges for Solo and APEX (`pattern-bridge-solo`, `pattern-bridge-apex`): they map the module's own color tokens to the region colors, and the Pattern colors that were hard-coded are now declared once in the pattern base file. Black and white stays the default under any other theme.
-
 - **Patterns**: 5 ready-made designs for this format (Hand, Board, Rail, Figures, Plans). Pick one in the "Patterns" section of the format settings and its layout, animation, styling and deep linking settings are applied to the view. Needs the `vvj_patterns` module from `vvj_core`; the optional `vvj_patterns_demo` module adds example views.
+
+### Changed
+
+- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, and the README has its project and issue queue links.
+- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
+- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
+- Pattern Board: words stay whole with a gap between them, and a row grows with its letters (Box height is the minimum), so long titles no longer spill into the next row. Pattern Hand: five cards to a fan; more cards start another fan below instead of shrinking every card.
+
+## [2.0.0 to 2.0.1] (last release 2026-10-05)
+
+**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
+foundation, ships `<vvjf-flipbox>` custom element extending `VvjElementBase`,
+AbortController-tracked listeners, throttled resize, while preserving every CSS
+rule, library name, option key, plugin ID, theme hook, JS behavior key from 1.x.
+
+### Fixed
+
+- Update 10002 converts v1 views to the v2 option shape (value types:
+  strings and integers stored where v2 declares integer, boolean and float).
+
+### Added
+
+
 - `drupal/vvj_core` dependency (auto-installed).
 - `vvjf.install` with `vvjf_update_10001()` to auto-enable vvj_core during
   `drush updb`.
@@ -45,16 +60,12 @@ rule, library name, option key, plugin ID, theme hook, JS behavior key from 1.x.
 
 ### Changed
 
-- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, and the README has its project and issue queue links.
 - Plugin extends `VvjStylePluginBase`. Implements four small subclass hooks;
   standard sections come from the base.
 - `supportsDeeplinking()` returns FALSE (transient per-card state).
 - Token resolution delegates to `vvj_core.token_resolver`.
 - Hooks moved to OOP `#[Hook]` classes.
 - Resize handling uses a 200 ms throttle (same cadence as v1).
-- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
-- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
-- Pattern Board: words stay whole with a gap between them, and a row grows with its letters (Box height is the minimum), so long titles no longer spill into the next row. Pattern Hand: five cards to a fan; more cards start another fan below instead of shrinking every card.
 
 ### Drupal core / PHP
 
