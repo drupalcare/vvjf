@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-11-27
+
+First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.
+
 ### Fixed
 
 - Accessibility: a view without a Pattern gets a real Turn button per card (hidden until it has focus, named after the card, with a pressed state) instead of a focusable card face with no button role; the hidden face is `inert` (the back is printed inert, so a Tab before the script runs skips it) instead of rewriting every control's tabindex, so authored tabindex values and links without an href are left alone below the breakpoint.
