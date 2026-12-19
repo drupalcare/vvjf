@@ -1,4 +1,32 @@
-# Project words for cspell (drupal.org CI reads this file by name).
-# Pattern names shipped in this module
+#
+(drupal.org
+alaa
+autorun
+by
+CI
+cspell
+deeplink
+deeplinking
+drupalcode
+file
 flipall
+flipbox
+for
+haddad
+in
+module
+name).
+names
+nums
+Pattern
+Project
 railnav
+reads
+shipped
+this
+upgraders
+vvja
+vvjf
+vvjf's
+vvjh
+words
