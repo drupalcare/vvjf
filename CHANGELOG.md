@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Figures Pattern notes: the back text wrapper is a `div.vvj-back-text`, not a `p`. The text field brings its own paragraphs, and a paragraph inside a paragraph is invalid HTML, so the Pattern's `.vvj-back-text > p` rules never matched.
+
 ## [2.1.0] — 2026-11-27
 
 First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.

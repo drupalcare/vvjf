@@ -25,4 +25,4 @@ pictures:
     responsive: false
 needs:
   - 'Row style Fields. Every field excluded except two Custom text fields: the first is the front, the second the back.'
-  - 'Front: div.vvj-group > p.vvj-figure (span.vvj-count holding a whole number) + p.vvj-title. Back: div.vvj-media (image, style vvj_landscape_1200) + p.vvj-back-text.'
+  - 'Front: div.vvj-group > p.vvj-figure (span.vvj-count holding a whole number) + p.vvj-title. Back: div.vvj-media (image, style vvj_landscape_1200) + div.vvj-back-text (a div, because the text field brings its own paragraphs).'
