@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-31
+
+### Fixed
+
+- Pattern Rail: pointing at the greyed-out arrow at either end of the rail no longer lets the page scroll a few pixels sideways. The arrow's larger press area is now measured from the button in every state.
+
 ### Changed
 
 - Figures Pattern notes: the back text wrapper is a `div.vvj-back-text`, not a `p`. The text field brings its own paragraphs, and a paragraph inside a paragraph is invalid HTML, so the Pattern's `.vvj-back-text > p` rules never matched.
