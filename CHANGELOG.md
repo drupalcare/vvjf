@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Row class** works: the class is printed on each card. Tokens in it, and keeping it when the format settings are saved, need a VVJ Core release newer than 2.1.0. A site with its own copy of `views-view-vvjf.html.twig` must add the row attributes to that copy, as in the module's template.
+
 ## [2.1.1] — 2026-12-31
 
 ### Fixed

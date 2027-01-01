@@ -3,7 +3,7 @@
 A vanilla-JavaScript 3D flip-card grid **Views format** for Drupal.
 Renders Views rows as flippable cards with hover or click triggers, configurable
 horizontal or vertical flip axis, breakpoint-gated activation, configurable
-front/back background colors, and AAA-conformant ARIA state management.
+front/back background colors, and ARIA states that follow the card.
 
 - Project page: [drupal.org/project/vvjf](https://www.drupal.org/project/vvjf)
 - Issue queue:
@@ -57,6 +57,10 @@ Behavior runs in a `<vvjf-flipbox>` custom element extending `VvjElementBase`.
 
 
 ## Installation
+
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page, run updates at `/update.php` and clear caches at Configuration >
+Development > Performance.
 
 1. Install with Composer: `composer require drupal/vvjf:^2.0` (it pulls
    `drupal/vvj_core`), or download the module and `vvj_core` from
@@ -149,6 +153,12 @@ example views titled
 Pattern at the paths in the table
 above. Uninstalling the demo module removes the slides and pictures it created.
 
+
+## Upgrading from 2.1
+
+Update [VVJ Core](https://www.drupal.org/project/vvj_core) together with this
+module and clear the cache. What changes for a site, including **Row class** and
+your own template copies, is in the VVJ Core README, "Upgrading from VVJ 2.1.0".
 
 ## Upgrading from 1.x
 
